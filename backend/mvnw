@@ -1,0 +1,18 @@
+#!/bin/sh
+# Maven Wrapper bootstrap script
+set -e
+
+MAVEN_VERSION="3.9.5"
+MAVEN_HOME="$HOME/.m2/wrapper/dists/apache-maven-$MAVEN_VERSION"
+MAVEN_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MAVEN_VERSION/apache-maven-$MAVEN_VERSION-bin.tar.gz"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+    echo "Downloading Maven $MAVEN_VERSION..."
+    mkdir -p "$HOME/.m2/wrapper/dists"
+    curl -sL "$MAVEN_URL" | tar xz -C "$HOME/.m2/wrapper/dists"
+fi
+
+export M2_HOME="$MAVEN_HOME"
+export PATH="$M2_HOME/bin:$PATH"
+
+exec "$M2_HOME/bin/mvn" "$@"

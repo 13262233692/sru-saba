@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: sru-saba-backend
+  websocket:
+    allowed-origins: "*"
+    timeout: 3600000
+
+sabatier:
+  simulation:
+    grid-size-x: 20
+    grid-size-y: 20
+    grid-size-z: 20
+    time-step: 0.001
+    push-interval-ms: 50
+    reactor-length: 0.5
+    reactor-radius: 0.1
+  kinetics:
+    activation-energy: 80000.0
+    pre-exponential-factor: 1.0e6
+    reaction-enthalpy: -165000.0
+    diffusion-coefficient: 1.0e-5
+    flow-velocity: 0.5
+  deactivation:
+    enabled: true
+    deactivation-energy: 50000.0
+    deactivation-pre-exponential: 0.5
+    yield-history-max-points: 200
+
+logging:
+  level:
+    com.sru.saba: DEBUG
+    org.springframework.web.socket: INFO
